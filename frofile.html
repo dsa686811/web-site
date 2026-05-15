@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>나의 자기소개 페이지</title>
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        color: #222;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        width: 800px;
+        padding: 32px;
+        background-color: white;
+        border-radius: 20px;
+        border: 1px solid #000000;
+      }
+
+      .intro {
+        text-align: center;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      h1 {
+        color: #5ec043;
+        font-size: 32px;
+      }
+
+      h2 {
+        margin-top: 32px;
+        color: #333;
+        border-left: 5px solid #c30f0f;
+        padding-left: 12px;
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      .info,
+      .likes,
+      .links {
+        margin-top: 24px;
+      }
+
+      ul,
+      ol {
+        padding-left: 24px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      a {
+        color: #1f3c88;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .link-box {
+        margin-top: 12px;
+        padding: 16px;
+        background-color: #f0f4ff;
+        border-radius: 12px;
+      }
+
+      #link-for-email {
+        color: #1eff92;
+        display: inline-block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="intro">
+        <h1>안녕하세요, 저는 신동철입니다</h1>
+
+        <p>웹 개발을 배우고있는 신동철이라고합니다.</p>
+        <p>남들에게 뒤지지않게 노력하고싶습니다. 마음처럼 쉽지않네요ㅠㅠ</p>
+
+        <button id="like-button" type="button">
+          좋아요 <span id="like-count">0</span>
+        </button>
+        <button id="dislike-button" type="button">
+         싫어요 <span id="dislike-count">0</span>
+        </button>
+      </header>
+
+      <div class="info">
+        <h2>기본 정보</h2>
+
+        <ul>
+          <li>이름: 신동철</li>
+          <li>나이: 23살</li>
+          <li>학과: 컴퓨터소프트웨어학부</li>
+          <li>관심 분야: 웹 개발, 서버 개발, 데이터베이스, 클라우드 등 취업을 위한 모든것 ㅜㅜ</li>
+          <li>소속: i-Keeper 신입생</li>
+        </ul>
+      </div>
+
+      <div class="likes">
+        <h2>좋아하는 것</h2>
+
+        <ol>
+          <li>네네치킨 스노윙</li>
+          <li>소고기 불고기</li>
+          <li>목욕탕이랑 찜질방 가기</li>
+        </ol>
+      </div>
+
+      <div class="links">
+        <h2>관련 링크</h2>
+
+        <div class="link-box">
+          <p>
+            제 GitHub는 여기에서 볼 수 있습니다:
+            <a href="https://github.com/dsa686811">GitHub 방문하기</a>
+          </p>
+
+          <p>
+            이메일 보내기:
+            <a href="mailto:dsa686819@gmail.com" id="link-for-email">
+              dsa686819@gmail.com
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let likeCount = 0;
+
+      const likeButton = document.querySelector("#like-button");
+      const likeCountText = document.querySelector("#like-count");
+
+     likeButton.addEventListener("click", () => {
+     likeCount = likeCount + 1;
+     likeCountText.textContent = likeCount;
+  
+     likeButton.disabled = true;   // 추가 → 버튼 비활성화
+     dislikeButton.disabled = true; // 추가 → 싫어요도 못 누르게
+});
+      let dislikeCount = 0;
+     const dislikeButton = document.querySelector("#dislike-button");
+     const dislikeCountText = document.querySelector("#dislike-count");
+
+     dislikeButton.addEventListener("click", () => {
+     dislikeCount = dislikeCount + 1;
+     dislikeCountText.textContent = dislikeCount;
+  
+     dislikeButton.disabled = true; // 추가 → 버튼 비활성화
+     likeButton.disabled = true;    // 추가 → 좋아요도 못 누르게
+});
+    </script>
+  </body>
+</html>
